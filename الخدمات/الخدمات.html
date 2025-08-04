@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Royal Store | الخدمات</title>
+    <link rel="icon" type="image/png" href="/zz.png" />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Cairo", sans-serif;
+      }
+
+      body {
+        background-color: #1f242d;
+        color: #fff;
+        direction: rtl;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: #1f242d;
+        padding: 25px 9%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 100;
+      }
+
+      .navbar .Royal img {
+        height: 60px;
+        width: 200px;
+        object-fit: contain;
+      }
+
+      .navbar ul {
+        display: flex;
+        align-items: center;
+        list-style: none;
+      }
+
+      .navbar ul li {
+        margin-left: 35px;
+      }
+
+      .navbar ul li a {
+        font-size: 20px;
+        font-weight: 600;
+        transition: 0.4s;
+      }
+
+      .navbar ul li a:hover,
+      .navbar ul li a.active {
+        color: #7cf03d;
+      }
+
+      .services-section {
+        padding: 140px 9% 60px;
+        min-height: 100vh;
+        background: #1f242d;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .services-title-box {
+        border: 4px solid #7cf03d;
+        border-radius: 20px;
+        padding: 20px 40px;
+        margin-bottom: 50px;
+        box-shadow: 0 0 25px #7cf03d44;
+        animation: glow 2s ease-in-out infinite alternate;
+      }
+
+      .services-title-box h1 {
+        font-size: 42px;
+        font-weight: 900;
+        color: #7cf03d;
+        letter-spacing: 2px;
+      }
+
+      @keyframes glow {
+        from {
+          box-shadow: 0 0 15px #7cf03d66;
+        }
+        to {
+          box-shadow: 0 0 35px #7cf03dcc;
+        }
+      }
+
+      .services-container {
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .service-box img {
+        width: 300px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 20px;
+        transition: transform 0.4s ease;
+      }
+
+      .service-box img:hover {
+        transform: scale(1.08);
+      }
+
+      @media (max-width: 768px) {
+        .services-container {
+          flex-direction: column;
+          gap: 25px;
+        }
+
+        .service-box img {
+          width: 90vw;
+          height: auto;
+        }
+      }
+
+      .navbar a.active {
+        color: #00ff66 !important;
+        font-weight: bold;
+        border-bottom: 2px solid #00ff66;
+      }
+      .service-box img {
+        width: 300px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 20px;
+        transition: transform 0.4s ease;
+      }
+
+      /* الأولى والثالثة يتحركوا مع بعض */
+      .services-container .service-box:nth-child(odd) img {
+        animation: floatUpDown 4s ease-in-out infinite;
+      }
+
+      /* الثانية تتحرك بالعكس */
+      .services-container .service-box:nth-child(even) img {
+        animation: floatDownUp 4s ease-in-out infinite;
+      }
+
+      @keyframes floatUpDown {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(15px);
+        }
+      }
+
+      @keyframes floatDownUp {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+      .services-title-box h1 {
+        font-size: 42px;
+        font-weight: 900;
+        color: #7cf03d;
+        letter-spacing: 2px;
+        position: relative;
+        cursor: pointer;
+        user-select: none;
+        transition: color 0.5s ease;
+        animation: colorPulse 3s infinite alternate;
+      }
+
+      .services-title-box h1:hover {
+        color: #ffffff;
+        animation-play-state: paused; /* لما تمرر توقف المؤثر */
+      }
+
+      /* حركة تغير اللون تدريجياً */
+      @keyframes colorPulse {
+        0% {
+          color: #7cf03d;
+        }
+        50% {
+          color: #ffffff;
+        }
+        100% {
+          color: #7cf03d;
+        }
+      }
+      /* إزالة التحريك القديم */
+      .services-container .service-box:nth-child(odd) img,
+      .services-container .service-box:nth-child(even) img {
+        animation: none !important;
+      }
+
+      /* تأثير النبضة عند التحميل */
+      .service-box img {
+        animation: popIn 0.5s ease forwards;
+        transition: transform 0.3s ease, box-shadow 0.5s ease;
+      }
+
+      /* عند المرور يصغر المربع */
+      .service-box img:hover {
+        transform: scale(0.9);
+        box-shadow: 0 0 20px #7cf03d88;
+      }
+
+      /* حركة ظل متغيرة بشكل مستمر */
+      .service-box img {
+        animation-name: popIn, shadowPulse;
+        animation-duration: 0.5s, 3s;
+        animation-fill-mode: forwards, forwards;
+        animation-timing-function: ease, ease-in-out;
+        animation-iteration-count: 1, infinite;
+      }
+
+      /* نبضة الظهور */
+      @keyframes popIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* حركة الظل */
+      @keyframes shadowPulse {
+        0%,
+        100% {
+          box-shadow: 0 0 10px #7cf03d66;
+        }
+        50% {
+          box-shadow: 0 0 25px #7cf03dcc;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="#" class="Royal">
+        <img
+          src="/الصفحة الرئيسية/لقطة شاشة 2025-07-29 141151.png"
+          alt="Logo"
+        />
+      </a>
+      <ul>
+        <li><a href="/الصفحة الرئيسية/index.html">الرئيسية</a></li>
+        <li><a href="/من_نحن/about.html">من نحن</a></li>
+        <li><a href="/الخدمات/الخدمات.html" class="active">الخدمات</a></li>
+        <li><a href="/التقييمات/التقييمات.html">التقييمات</a></li>
+      </ul>
+    </nav>
+
+    <section class="services-section">
+      <div class="services-title-box">
+        <h1>اختر الخدمة</h1>
+      </div>
+
+      <div class="services-container">
+        <a href="/الخدمات/خدمات_الألعاب.html" class="service-box">
+          <img src="/الخدمات/img-الخدمات/ألعاب.png" alt="خدمات ألعاب" />
+        </a>
+        <a href="/الخدمات/بكجات.html" class="service-box">
+          <img src="/الخدمات/img-الخدمات/بكجات.png" alt="بكجات" />
+        </a>
+        <a href="/الخدمات/خدمات_التصميم.html" class="service-box">
+          <img src="/الخدمات/img-الخدمات/تصميم.png" alt="خدمات تصميم" />
+        </a>
+      </div>
+    </section>
+  </body>
+</html>

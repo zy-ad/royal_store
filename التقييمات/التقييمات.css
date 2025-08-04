@@ -1,0 +1,211 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+* {
+  font-family: "Cairo", sans-serif;
+}
+
+body {
+  background: #1f242d;
+}
+
+a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 25px 9%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+}
+
+.navbar .Royal {
+  height: 60px;
+  width: 200px;
+  display: block;
+}
+
+.navbar ul {
+  display: flex;
+}
+
+.navbar ul li {
+  list-style: none;
+  margin-left: 35px;
+}
+
+.navbar ul li a {
+  font-size: 20px;
+  font-weight: 500;
+  transition: 0.5s;
+}
+
+.navbar ul li:hover a,
+.navbar ul li.active a,
+.navbar ul li:first-child a {
+  color: #7cf03d;
+}
+
+.home {
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  padding: 60px 9% 0;
+  color: #fff;
+}
+
+.home-info {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 0 15px;
+}
+
+.home-info h1,
+.home-info h2,
+.home-info p {
+  margin: 0;
+  animation: fadeSlideUp 1s ease forwards;
+  opacity: 0;
+}
+
+.home-info h1 {
+  position: relative;
+  display: inline-block;
+  color: #7cf03d;
+  font-weight: 900;
+  font-size: 60px;
+  animation-delay: 0.2s;
+}
+
+.home-info h1::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  width: 0;
+  background-color: #7cf03d;
+  border-radius: 2px;
+  animation: underlineAnim 2s ease-in-out infinite;
+}
+
+@keyframes underlineAnim {
+  0%,
+  100% {
+    width: 0;
+    left: 50%;
+  }
+  50% {
+    width: 100%;
+    left: 0;
+  }
+}
+
+.home-info h2 {
+  margin-top: 20px;
+  font-size: 32px;
+  color: white;
+  font-weight: 600;
+  animation-delay: 0.4s;
+}
+
+.home-info p {
+  animation-delay: 0.6s;
+}
+
+.home-info .btn-sci {
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 300px;
+  margin: 30px auto 0;
+  display: flex;
+  align-items: center;
+  animation: zoomIn 1s ease forwards;
+  animation-delay: 0.8s;
+  opacity: 0;
+}
+
+.home-info .btn-sci .sci {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.home-info .btn-sci .sci a {
+  display: inline-flex;
+  padding: 8px;
+  border: 2px solid #7cf03d;
+  border-radius: 50%;
+  color: #7cf03d;
+  font-size: 20px;
+  transition: 0.3s;
+}
+
+.home-info .btn-sci .sci a:hover {
+  background: #7cf03d;
+  color: #1f242d;
+  box-shadow: 0 0 12px #7cf03d;
+  transform: scale(1.1);
+}
+
+.home-info .btn {
+  margin-top: 0;
+  padding: 10px 40px;
+  font-size: 18px;
+  font-weight: 700;
+  background: transparent;
+  border: 2px solid #7cf03d;
+  border-radius: 40px;
+  box-shadow: 0 0 10px #7cf03d;
+  color: #7cf03d;
+  transition: 0.5s;
+}
+
+.home-info .btn:hover {
+  background: #7cf03d;
+  color: #1f242d;
+  box-shadow: 0 0 20px #7cf03d, 0 0 30px #7cf03d;
+  transform: translateY(-3px);
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

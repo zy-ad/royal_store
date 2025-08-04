@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Royal Store | الرئيسية</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="/zz.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="/zz.png" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="/الصفحة الرئيسية/index.html" class="Royal">
+        <img
+          src="/الصفحة الرئيسية/لقطة شاشة 2025-07-29 141151.png"
+          alt="Logo"
+        />
+      </a>
+      <ul>
+        <li>
+          <a href="/الصفحة الرئيسية/index.html" class="active">الرئيسية</a>
+        </li>
+        <li><a href="/من_نحن/about.html">من نحن</a></li>
+        <li><a href="/الخدمات/الخدمات.html">الخدمات</a></li>
+        <li><a href="/التقييمات/التقييمات.html">التقييمات</a></li>
+      </ul>
+    </nav>
+
+    <section class="home">
+      <div class="home-info">
+        <h1>مرحباً بك في رويال ستور</h1>
+        <h2><span class="typewriter-text"></span></h2>
+        <p>هنا تجد كل شيء من تصميم وبكجات وألعاب بأسعار مميزة</p>
+        <a href="/الخدمات/الخدمات.html" class="btn">تصفح الخدمات</a>
+        <div class="btn-sci">
+          <a href="#"><i class="bx bxl-discord"></i></a>
+          <a href="#"><i class="bx bxl-whatsapp"></i></a>
+          <a href="#"><i class="bx bxl-facebook"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const textElement = document.querySelector(".typewriter-text");
+      const phrases = ["الوجهة الأولى لصناع المحتوى والمحترفين"];
+      let phraseIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      function typeEffect() {
+        const currentPhrase = phrases[phraseIndex];
+        if (isDeleting) {
+          charIndex--;
+        } else {
+          charIndex++;
+        }
+        textElement.textContent = currentPhrase.substring(0, charIndex);
+
+        if (!isDeleting && charIndex === currentPhrase.length) {
+          setTimeout(() => (isDeleting = true), 1000);
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+        }
+
+        const typingSpeed = isDeleting ? 50 : 100;
+        setTimeout(typeEffect, typingSpeed);
+      }
+      typeEffect();
+    </script>
+    <!-- شاشة البداية -->
+    <div class="intro" id="intro">
+      <h1>Royal Store<br />رويال ستور</h1>
+    </div>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@600&display=swap");
+
+      /* شاشة البداية */
+      .intro {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: #1f242d;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 1s ease, visibility 1s ease;
+      }
+
+      .intro.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .intro h1 {
+        font-family: "Cairo", sans-serif;
+        color: #7cf03d;
+        font-size: 3rem;
+        text-align: center;
+        animation: zoomIn 2s ease forwards;
+      }
+
+      @keyframes zoomIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* تدرج خلفية الصفحة بلون #7cf03d */
+      body {
+        background: linear-gradient(135deg, #111, #1a1a1a, #212121);
+        background-size: 400% 400%;
+        animation: gradientShift 10s ease infinite;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* لو عندك عناصر بلون أخضر، خليه متناسق */
+      .green-text {
+        color: #7cf03d;
+      }
+
+      .green-bg {
+        background-color: #7cf03d;
+      }
+    </style>
+
+    <script>
+      // إخفاء شاشة البداية بعد 2.5 ثانية
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.getElementById("intro").classList.add("hidden");
+        }, 2500);
+      });
+    </script>
+  </body>
+</html>
